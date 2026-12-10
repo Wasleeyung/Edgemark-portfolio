@@ -3,4 +3,8 @@ RESOURCES/
 .vscode/
 *.tmp
 audit_assets.py
+downloads/packages/
+assets/videos/construction-stage-sequence.mp4
+Stat and Download log to adjust/
+download-stats/
 

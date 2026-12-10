@@ -1286,7 +1286,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-  console.log('%c EDGEMARK Engineering Consulting Ltd. ', 
+  console.log('%c EDGEMARK Engineering Consult ', 
 
     'background:#1A2D4F; color:#E84B0D; font-size:14px; font-weight:bold; padding:8px 16px; border-radius:4px;');
 

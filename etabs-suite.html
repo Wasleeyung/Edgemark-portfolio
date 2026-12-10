@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
-  <title>AutoStruct ETABS Automation Suite | EDGEMARK Engineering Consulting Ltd.</title>
+  <title>AutoStruct ETABS Automation Suite | EDGEMARK Engineering Consult</title>
   <meta name="description" content="EDGEMARK AutoStruct is a bespoke structural engineering automation suite for ETABS. Covers modal analysis, load combinations, foundation modeling, staged construction, and stiffness management." />
   <link rel="icon" type="image/png" href="assets/images/logo-navbar.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2" />
   <style>
     body {
       background: #08111e;
@@ -188,6 +188,9 @@
       </div>
     </a>
     <div class="suite-nav-actions">
+      <button type="button" onclick="openAppRequestModal()" class="btn-nav-outline" style="background:linear-gradient(135deg, rgba(0,229,255,0.2), rgba(14,165,233,0.2)); border-color:#00e5ff; color:#00e5ff; cursor:pointer; font-family:inherit;">
+        <i class="fa-solid fa-paper-plane"></i> Request for App
+      </button>
       <a href="rebar-web-tool.html" class="btn-nav-outline">
         <i class="fa-solid fa-shapes"></i> Rebar Tool
       </a>
@@ -387,9 +390,9 @@
         We develop bespoke structural engineering automation tools tailored to your firm's design workflows.
       </p>
       <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
-        <a href="index.html#contact" class="btn btn-primary" style="padding:12px 28px; text-decoration:none;">
-          <i class="fa-solid fa-envelope"></i> Commission Custom Module
-        </a>
+        <button type="button" onclick="openAppRequestModal()" class="btn btn-primary" style="padding:12px 28px; cursor:pointer; border:none;">
+          <i class="fa-solid fa-paper-plane"></i> Request for App
+        </button>
         <a href="rebar-web-tool.html" class="btn btn-outline" style="padding:12px 28px; text-decoration:none; color:#00e5ff; border-color:#00e5ff;">
           <i class="fa-solid fa-shapes"></i> Try Free Rebar Suite
         </a>
@@ -399,8 +402,102 @@
   </main>
 
   <footer style="text-align:center; padding:30px; border-top:1px solid rgba(255,255,255,0.06); color:#64748b; font-size:0.8rem;">
-    &copy; 2026 EDGEMARK Engineering Consulting Ltd. All rights reserved.
+    &copy; 2026 EDGEMARK Engineering Consult All rights reserved.
   </footer>
+
+  <!-- Request for App Modal -->
+  <div id="appRequestModal" style="display:none; position:fixed; inset:0; z-index:2000; background:rgba(4,9,18,0.82); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#0c1626; border:1px solid rgba(0,229,255,0.3); border-radius:16px; max-width:520px; width:100%; padding:30px; position:relative; box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+      <button type="button" onclick="closeAppRequestModal()" aria-label="Close" style="position:absolute; top:16px; right:16px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); color:#94a3b8; width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:1rem;">&times;</button>
+      <div style="color:#00e5ff; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:6px;">AutoStruct ETABS Suite</div>
+      <h3 style="color:#fff; font-size:1.35rem; font-weight:800; margin:0 0 8px;">Request for App Access</h3>
+      <p style="color:#94a3b8; font-size:0.86rem; line-height:1.55; margin:0 0 20px;">
+        Interested in deploying the AutoStruct ETABS Suite or commissioning a custom module for your team? Submit your details below and we will get back to you.
+      </p>
+      <form id="appRequestForm" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <input type="text" id="reqName" required placeholder="Your Name *" style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:11px 13px; color:#fff; font-size:0.88rem; outline:none;" />
+          <input type="email" id="reqEmail" required placeholder="Work Email *" style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:11px 13px; color:#fff; font-size:0.88rem; outline:none;" />
+        </div>
+        <input type="text" id="reqCompany" placeholder="Company / Engineering Firm (Optional)" style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:11px 13px; color:#fff; font-size:0.88rem; outline:none;" />
+        <select id="reqModule" style="width:100%; box-sizing:border-box; background:#091220; border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:11px 13px; color:#fff; font-size:0.88rem; outline:none;">
+          <option value="Full AutoStruct ETABS Suite">Full AutoStruct ETABS Suite</option>
+          <option value="Module 01: Modal Analysis & Comfort Suite">Module 01: Modal Analysis &amp; Comfort Suite</option>
+          <option value="Module 02: BS Code Load Combinations Generator">Module 02: BS Code Load Combinations Generator</option>
+          <option value="Module 03: Automated 15m Pile Modeling Tool">Module 03: Automated 15m Pile Modeling Tool</option>
+          <option value="Module 04: Wall Pier Label Automation">Module 04: Wall Pier Label Automation</option>
+          <option value="Module 05: Nonlinear P Delta & Staged Construction">Module 05: Nonlinear P Delta &amp; Staged Construction</option>
+          <option value="Module 06: Stiffness Modifier Manager">Module 06: Stiffness Modifier Manager</option>
+          <option value="Module 07: Rigid Link Engine & Load Correction">Module 07: Rigid Link Engine &amp; Load Correction</option>
+          <option value="Custom ETABS Automation Tool">Custom ETABS Automation Tool</option>
+        </select>
+        <textarea id="reqNotes" rows="3" placeholder="Tell us about your ETABS version, team size, or workflow needs..." style="width:100%; box-sizing:border-box; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:11px 13px; color:#fff; font-size:0.88rem; outline:none; resize:vertical;"></textarea>
+        <button type="submit" id="reqSubmitBtn" style="background:linear-gradient(135deg, #00e5ff, #0284c7); color:#061120; border:none; border-radius:8px; padding:12px 20px; font-family:'Montserrat',sans-serif; font-weight:800; font-size:0.9rem; cursor:pointer; margin-top:4px;">
+          <i class="fa-solid fa-paper-plane"></i> Submit App Request
+        </button>
+        <div id="reqStatusMsg" style="font-size:0.85rem; margin-top:4px;"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openAppRequestModal() {
+      const m = document.getElementById('appRequestModal');
+      m.style.display = 'flex';
+      document.getElementById('reqStatusMsg').textContent = '';
+    }
+    function closeAppRequestModal() {
+      document.getElementById('appRequestModal').style.display = 'none';
+    }
+    document.getElementById('appRequestModal').addEventListener('click', function(e) {
+      if (e.target === this) closeAppRequestModal();
+    });
+    document.getElementById('appRequestForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('reqSubmitBtn');
+      const status = document.getElementById('reqStatusMsg');
+      const name = document.getElementById('reqName').value.trim();
+      const email = document.getElementById('reqEmail').value.trim();
+      const company = document.getElementById('reqCompany').value.trim();
+      const mod = document.getElementById('reqModule').value;
+      const notes = document.getElementById('reqNotes').value.trim();
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Request...';
+      status.textContent = '';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/info@edgemarkconsult.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            company: company || 'Not specified',
+            requested_app: mod,
+            notes: notes || 'None',
+            _subject: `[ETABS Suite App Request] - ${mod}`,
+            _captcha: 'false',
+            _template: 'table'
+          })
+        });
+        const json = await res.json();
+        if (json.success === 'true' || json.success === true) {
+          status.style.color = '#34d399';
+          status.innerHTML = '&#10004; Request sent! We will contact you shortly at ' + email + '.';
+          this.reset();
+        } else {
+          status.style.color = '#fbbf24';
+          status.textContent = json.message || 'Please email info@edgemarkconsult.com directly.';
+        }
+      } catch {
+        status.style.color = '#ff5722';
+        status.innerHTML = 'Unable to send automatically. Please email <a href="mailto:info@edgemarkconsult.com" style="color:#00e5ff;">info@edgemarkconsult.com</a>.';
+      }
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit App Request';
+    });
+  </script>
 
 </body>
 </html>

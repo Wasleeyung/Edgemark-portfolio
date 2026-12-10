@@ -1,8 +1,8 @@
-# EDGEMARK Engineering Consulting Ltd. — Portfolio Website
+# EDGEMARK Engineering Consult — Portfolio Website
 
 > **"Providing Cutting-Edge Solutions and Defining Strength with Precision."**
 
-A professional portfolio website for **EDGEMARK Engineering Consulting Ltd.**, showcasing structural engineering expertise, building automation tools, and landmark project experience.
+A professional portfolio website for **EDGEMARK Engineering Consult**, showcasing structural engineering expertise, building automation tools, and landmark project experience.
 
 ---
 
@@ -96,7 +96,7 @@ A comprehensive living master plan has been written to the persistent project br
 
 ## 🏢 Client Information
 
-**Company:** EDGEMARK Engineering Consulting Ltd.  
+**Company:** EDGEMARK Engineering Consult  
 **Services:** Structural Engineering · Building Automation · AEC Consulting  
 **Flagship:** 49-Storey Residential Tower — Eko Atlantic City, Lagos (Africa's tallest residential)
 
