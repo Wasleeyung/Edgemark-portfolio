@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>EDGEMARK AutoStruct Solutions | Capability Statement</title>
+  <meta name="description" content="EDGEMARK AutoStruct Solutions Computational engineering, custom software automation, AI MCP servers, and API integration for the AEC industry." />
+  <link rel="icon" type="image/png" href="assets/images/logo-navbar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    body {
+      background: #060b14;
+      color: #e2e8f0;
+      font-family: var(--font-body);
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen Matrix Background Canvas */
+    #page-matrix-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.82;
+      display: block;
+    }
+
+    /* Ambient gradient overlay so text remains 100% readable over falling code */
+    .matrix-page-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 25%, rgba(6, 11, 20, 0.6) 0%, rgba(6, 11, 20, 0.88) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cap-back-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 18px 0;
+      background: rgba(11, 19, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+    }
+
+    .cap-hero {
+      position: relative;
+      z-index: 2;
+      padding: 70px 0 60px;
+    }
+
+    .cap-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      padding: 6px 16px;
+      border-radius: 100px;
+      color: #00e5ff;
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+    }
+
+    .cap-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .cap-subtitle {
+      font-size: 1.15rem;
+      color: #c2c9d6;
+      max-width: 860px;
+      line-height: 1.7;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 45px;
+    }
+
+    .cap-card {
+      background: rgba(11, 19, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 14px;
+      padding: 28px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .cap-card:hover {
+      transform: translateY(-5px);
+      border-color: #00e5ff;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 229, 255, 0.25);
+    }
+
+    .cap-card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(0, 229, 255, 0.15);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: #00e5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+    }
+
+    .cap-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .cap-card p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    .cap-card ul {
+      margin-top: 14px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .cap-card ul li {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cap-card ul li i {
+      color: #00e5ff;
+      font-size: 0.75rem;
+    }
+
+    .cap-cta {
+      margin-top: 50px;
+      background: linear-gradient(135deg, rgba(232, 75, 13, 0.2) 0%, rgba(11, 19, 32, 0.95) 100%);
+      border: 1px solid rgba(232, 75, 13, 0.45);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (max-width: 900px) {
+      .cap-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <style>html, body { min-width: 1200px; }</style>
+</head>
+<body>
+
+  <!-- Fullscreen Falling Matrix Digital Canvas -->
+  <canvas id="page-matrix-canvas"></canvas>
+  <div class="matrix-page-overlay"></div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="cap-back-nav">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
+        <img src="assets/images/logo-navbar.png" alt="EDGEMARK" style="height:36px; width:auto;" />
+        <span style="font-family:var(--font-head); font-weight:800; font-size:0.95rem; color:#fff; letter-spacing:0.05em;">EDGEMARK <span style="color:#00e5ff;">AUTOSTRUCT</span></span>
+      </a>
+      <a href="index.html" class="btn btn-outline" style="font-size:0.8rem; padding:6px 16px; border-color:rgba(0,229,255,0.4); color:#00e5ff;">
+        <i class="fa-solid fa-arrow-left"></i> Return to Main Website
+      </a>
+    </div>
+  </header>
+
+  <!-- Capability Header -->
+  <section class="cap-hero">
+    <div class="container">
+      <div class="cap-badge">
+        <i class="fa-solid fa-microchip"></i> Computational AEC Division
+      </div>
+      <h1 class="cap-title">
+        EDGEMARK <span style="color:#00e5ff;">AutoStruct Solutions</span><br />
+        <span style="font-size:0.7em; color:var(--orange-light); font-weight:700;">One-Page Capability Statement</span>
+      </h1>
+      <p class="cap-subtitle">
+        Bridging high performance structural engineering mechanics with modern software architecture. We develop bespoke desktop suites, custom engineering automation tools, Revit automation extensions, and trained structural engineering AI Model Context Protocol (MCP) servers for consultancies and engineering organizations worldwide.
+      </p>
+
+      <!-- 6 Pillar Capabilities Grid -->
+      <div class="cap-grid">
+
+        <!-- 1: CSI ETABS Automation -->
+        <div class="cap-card">
+          <div class="cap-card-icon" style="width:auto; padding:6px 12px; background:rgba(0,102,204,0.15); border-color:rgba(0,229,255,0.4);"><img src="assets/images/brands/etabs-logo.webp" alt="CSI ETABS Official Logo" style="height:34px; width:auto; object-fit:contain; filter:brightness(0) invert(1);" /></div>
+          <h3>CSI ETABS Automation</h3>
+          <p>Automated modeling, analysis, and result extraction workflows for CSI ETABS, saving hundreds of manual engineering hours.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Automated building geometry generation</li>
+            <li><i class="fa-solid fa-check"></i> Shear wall pier grouping &amp; assignment</li>
+            <li><i class="fa-solid fa-check"></i> Mode shape mass participation extraction</li>
+            <li><i class="fa-solid fa-check"></i> AutoStruct Wind Dynamics Solver (BS 6399 &amp; NBC)</li>
+          </ul>
+        </div>
+
+        <!-- 2: Revit Reinforcement -->
+        <div class="cap-card">
+          <div class="cap-card-icon" style="width:auto; padding:6px 12px; background:rgba(0,119,255,0.12); border-color:rgba(0,119,255,0.4);"><img src="assets/images/brands/revit-logo.png" alt="Autodesk Revit Official Logo" style="height:32px; width:auto; object-fit:contain;" /></div>
+          <h3>Revit Reinforcement Automation</h3>
+          <p>Parametric Revit extensions translating finite element design demands into fully modeled 3D rebar and compliant documentation.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Automated 2D &amp; 3D rebar modeling</li>
+            <li><i class="fa-solid fa-check"></i> Multi-span beam &amp; column detailing</li>
+            <li><i class="fa-solid fa-check"></i> Automatic section cuts and annotation tags</li>
+            <li><i class="fa-solid fa-check"></i> Curtailment &amp; bar-bending schedule export</li>
+          </ul>
+        </div>
+
+        <!-- 3: Trained AI MCP Server -->
+        <div class="cap-card" style="border-color: rgba(0, 229, 255, 0.45); background: linear-gradient(135deg, rgba(0, 229, 255, 0.06) 0%, rgba(11, 19, 32, 0.92) 100%);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+            <div class="cap-card-icon" style="width: auto; padding: 4px 10px; background: rgba(11,22,38,0.9); border-color: rgba(0,229,255,0.5);">
+              <img src="assets/images/brands/mcp-logo.png" alt="Model Context Protocol Standard Brand Image" style="height: 38px; width: auto; object-fit: contain; border-radius: 6px;" />
+            </div>
+            <span style="background: rgba(0,229,255,0.12); border: 1px solid rgba(0,229,255,0.4); color: #00e5ff; font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; letter-spacing: 0.05em; text-transform: uppercase;">Standard Protocol</span>
+          </div>
+          <h3>Structural Engineering AI MCP Server</h3>
+          <p>Custom Model Context Protocol (MCP) servers embedding deep structural engineering mechanics, building codes (BS 8110, EC2), and active project brain memory into intelligent agentic workflows.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Code-aware engineering intelligence (BS 8110, EC2)</li>
+            <li><i class="fa-solid fa-check"></i> Automated sanity checks on drift &amp; P Delta</li>
+            <li><i class="fa-solid fa-check"></i> Cross-tool interoperability with LLM agents</li>
+            <li><i class="fa-solid fa-check"></i> Zero hallucinations on structural mechanics</li>
+          </ul>
+        </div>
+
+        <!-- 4: Foundation Load Bridge -->
+        <div class="cap-card">
+          <div class="cap-card-icon" style="width:auto; padding:6px 12px; background:rgba(0,102,68,0.18); border-color:rgba(0,255,170,0.4);"><img src="assets/images/brands/safe.png" alt="CSI SAFE Official Logo" style="height:30px; width:auto; object-fit:contain;" /></div>
+          <h3>Tekla to CSI SAFE Foundation Load Bridge</h3>
+          <p>Eliminate human transcription errors by transferring thousands of column and wall base reactions directly from Tekla Structural Designer (TSD) to CSI SAFE.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Full load combo vector extraction (Fx, Fy, Fz, Mx, My, Mz)</li>
+            <li><i class="fa-solid fa-check"></i> Automated soil spring stiffness calculation</li>
+            <li><i class="fa-solid fa-check"></i> Pile cap and raft load generation</li>
+            <li><i class="fa-solid fa-check"></i> 100% equilibrium verification</li>
+          </ul>
+        </div>
+
+        <!-- 5: Rebar Visualization Tool -->
+        <div class="cap-card" style="border-color: rgba(0, 229, 255, 0.4); box-shadow: 0 0 24px rgba(0, 229, 255, 0.1);">
+          <div class="cap-card-icon"><i class="fa-solid fa-chart-simple"></i></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <h3 style="margin: 0;">Rebar Visualization Tool</h3>
+            <span style="background: rgba(0, 229, 255, 0.15); border: 1px solid rgba(0, 229, 255, 0.4); color: #00e5ff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px;">Free Web Demo</span>
+          </div>
+          <p>Modern desktop &amp; web GUI tools converting engineering calculation sheets into interactive graphical cross-sections.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Multi-layer effective depth (d = h - ȳ) with spacer bars</li>
+            <li><i class="fa-solid fa-check"></i> Real-time clear bar spacing conformity checks</li>
+            <li><i class="fa-solid fa-check"></i> Slab meter-strip &amp; shear wall curtain visualizers</li>
+            <li><i class="fa-solid fa-check"></i> One-click vector DXF &amp; PNG export</li>
+          </ul>
+          <a href="rebar-web-tool.html" class="btn btn-primary" style="margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; width: 100%; justify-content: center; text-decoration: none;">
+            <i class="fa-solid fa-play"></i> Launch Free Web Tool Demo
+          </a>
+        </div>
+
+        <!-- 6: Interoperability Bridges -->
+        <div class="cap-card">
+          <div class="cap-card-icon" style="width:auto; padding:6px 12px; background:rgba(0,102,153,0.15); border-color:rgba(0,180,255,0.4);"><img src="assets/images/brands/tekla-structural-designer.png" alt="Trimble Tekla Official Logo" style="height:28px; width:auto; object-fit:contain;" /></div>
+          <h3>Tekla &harr; ETABS &harr; SAFE Bridges</h3>
+          <p>Universal multi-software data exchanges that break vendor lock-in and enable seamless collaboration.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Tekla Structural Designer to ETABS .CXL/.E2K</li>
+            <li><i class="fa-solid fa-check"></i> TSD floor plate extraction into CSI SAFE</li>
+            <li><i class="fa-solid fa-check"></i> Multi-version stepdown downgraders</li>
+            <li><i class="fa-solid fa-check"></i> CSiCol column envelope data pipeline</li>
+          </ul>
+        </div>
+
+              <!-- 7: Corrupt Model Recovery & Disaster Salvage -->
+        <div class="cap-card" style="border-color: rgba(232, 75, 13, 0.45); background: linear-gradient(135deg, rgba(232, 75, 13, 0.1) 0%, rgba(11, 19, 32, 0.95) 100%);">
+          <div class="cap-card-icon" style="background: rgba(232, 75, 13, 0.18); border-color: rgba(232, 75, 13, 0.5); color: #ff6b35;">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <h3 style="color: #ffffff;">Corrupt ETABS Model Salvage &amp; Reconstruction</h3>
+          <p>
+            When complex building models corrupt throwing unhandled exceptions, damaged database tables, or crashing on launch traditional teams face days or weeks of frantic manual remodeling. Our algorithmic recovery scripts parse raw underlying <code>.e2k</code> text records and binary tables to resurrect fully operational models in minutes.
+          </p>
+          <ul>
+            <li><i class="fa-solid fa-check" style="color: #ff6b35;"></i> Zero-loss geometry, material, and section re-indexing</li>
+            <li><i class="fa-solid fa-check" style="color: #ff6b35;"></i> Automated repair of broken diaphragm and pier definitions</li>
+            <li><i class="fa-solid fa-check" style="color: #ff6b35;"></i> Load pattern and combination database integrity restoration</li>
+            <li><i class="fa-solid fa-check" style="color: #ff6b35;"></i> Minutes instead of days of costly client project delay</li>
+          </ul>
+        </div>
+
+        <!-- 8: EDGEMARK AutoStruct Staircase (Basic Free + Pro on Request) -->
+        <div id="staircase-card" class="cap-card" style="border-color: rgba(56, 189, 248, 0.45); background: linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(11, 19, 32, 0.96) 100%); display: flex; flex-direction: column;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; margin-bottom:14px; flex-wrap:wrap;">
+            <div class="cap-card-icon" style="width:44px; height:44px; padding:4px; background:rgba(14,165,233,0.16); border-color:rgba(56,189,248,0.45); margin-bottom:0; display:flex; align-items:center; justify-content:center;">
+              <img src="assets/images/brands/staircase-basic-icon.png" alt="EDGEMARK AutoStruct Staircase Icon" style="height:32px; width:32px; object-fit:contain; border-radius:6px;" />
+            </div>
+            <span style="background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.5); color: #34d399; font-size: 0.66rem; font-weight: 800; padding: 3px 9px; border-radius: 20px; letter-spacing: 0.08em; text-transform: uppercase;">New Release &bull; V1.0</span>
+          </div>
+          <h3>EDGEMARK AutoStruct Staircase</h3>
+          <p>Standalone BS 8110-1:1997 &amp; Eurocode 2 (EN 1992-1-1) reinforced concrete staircase design desktop software for Straight, Quarter-Turn, Half-Turn &amp; Open-Well flights.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Automated SFD, BMD, flexure, shear &amp; L/d deflection checks</li>
+            <li><i class="fa-solid fa-check"></i> Continuous single-line PDF calculation summary (Basic — Free)</li>
+            <li><i class="fa-solid fa-crown" style="color: #fbbf24;"></i> <strong>Pro Edition (Available on Request):</strong> Native AutoCAD <code>.dwg</code>/<code>.dxf</code> reinforcement drawings, custom logo &amp; watermark-free full PDFs</li>
+          </ul>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 10px;">
+            <a href="download?app=staircase-basic" download class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; width: 100%; justify-content: center; text-decoration: none; background: linear-gradient(135deg, #0284c7, #0369a1); border: none;">
+              <i class="fa-solid fa-cloud-arrow-down"></i> Download Basic Free (Setup)
+            </a>
+            <a href="mailto:info@edgemarkconsult.com?subject=EDGEMARK%20AutoStruct%20Staircase%20PRO%20Request" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; width: 100%; justify-content: center; text-decoration: none; border-color: rgba(251,191,36,0.5); color: #fcd34d;">
+              <i class="fa-solid fa-crown"></i> Request Pro Edition
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Case Testimony: Corrupted ETABS Disaster Salvage -->
+      <div class="recovery-spotlight" style="margin-top: 48px; background: rgba(11, 22, 38, 0.92); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 16px; padding: 36px 32px; box-shadow: 0 15px 40px rgba(0,0,0,0.6), inset 0 0 30px rgba(0, 229, 255, 0.05); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -30px; right: -30px; width: 140px; height: 140px; background: radial-gradient(circle, rgba(0,229,255,0.15) 0%, transparent 70%); pointer-events: none;"></div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+          <span style="background: rgba(232, 75, 13, 0.2); border: 1px solid rgba(232, 75, 13, 0.5); color: #ff7a29; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px;">
+            <i class="fa-solid fa-shield-halved"></i> Real-World Engineering Testimony
+          </span>
+          <span style="color: #64748b; font-size: 0.85rem;">Computational Disaster Recovery &bull; Production Benchmark</span>
+        </div>
+        <h3 style="font-family: var(--font-head); font-size: 1.35rem; color: #ffffff; margin-bottom: 14px; line-height: 1.35;">
+          Resurrecting Dead &amp; Corrupted ETABS Models: <span style="color: #00e5ff;">Turning Days of Agony into Minutes of Scripted Recovery</span>
+        </h3>
+        <p style="color: #cbd5e1; font-size: 0.93rem; line-height: 1.7; margin-bottom: 14px;">
+          Every senior structural engineer remembers the sheer dread of an unexpected crash: an ETABS model with weeks of intricate modeling, shear walls, and load combinations that suddenly refuses to open, crashes with an unhandled exception, or corrupts its internal tables right before a critical submission deadline. Back in the day, that disaster meant engineers facing <strong>hours upon hours, sleepless nights, or even days manually recreating framing grids, reapplying load combinations, reassigning pier labels, and re-entering diaphragms</strong> from scratch.
+        </p>
+        <p style="color: #cbd5e1; font-size: 0.93rem; line-height: 1.7; margin-bottom: 20px;">
+          Through our deep algorithmic architecture at <strong>EDGEMARK AutoStruct Solutions</strong>, we have completely transformed this nightmare. Through our proprietary model recovery workflows, we recently recovered a completely lost, corrupted multi storey ETABS model in <strong>under 15 minutes</strong> delivering a 100% verified, fully solvable structural model with zero transcription errors and zero lost hours.
+        </p>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 18px;">
+          <div style="display: flex; align-items: center; gap: 8px; color: #94a3b8; font-size: 0.82rem;">
+            <i class="fa-solid fa-clock-rotate-left" style="color: #ff6b35;"></i> Traditional Way: <strong>24–72 hours manual remodeling</strong>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; color: #a8f7ff; font-size: 0.82rem;">
+            <i class="fa-solid fa-bolt" style="color: #00e5ff;"></i> AutoStruct Recovery: <strong>&lt; 15 minutes algorithmic rescue</strong>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; color: #a8f7ff; font-size: 0.82rem;">
+            <i class="fa-solid fa-circle-check" style="color: #00e5ff;"></i> Preserved: <strong>100% Geometry, Loads, Diaphragms &amp; Piers</strong>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Capability CTA -->
+      <div class="cap-cta">
+        <h2 style="font-family:var(--font-head); font-size:1.6rem; color:#fff; margin-bottom:10px;">Accelerate Your Engineering Workflows</h2>
+        <p style="color:#c2c9d6; max-width:650px; margin:0 auto 20px; font-size:0.95rem;">
+          Whether your consultancy needs custom finite element automations, bespoke Revit extensions, or a dedicated AI engineering server, EDGEMARK AutoStruct Solutions delivers proven computational precision.
+        </p>
+        <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+          <a href="index.html#contact" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> Request a Software Demo</a>
+          <a href="mailto:info@edgemarkconsult.com" class="btn btn-outline" style="border-color:rgba(0,229,255,0.4); color:#00e5ff;"><i class="fa-solid fa-phone"></i> Direct Technical Inquiry</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Fullscreen Matrix Rain Animation Engine -->
+  <script>
+    (function() {
+      const canvas = document.getElementById('page-matrix-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0, height = 0, columns = 0, drops = [], speeds = [];
+      const chars = '011001010111001010101011010010101XYZΔσμεθkN/m²Σλ0101ΔσμεθkN/m²ΣλEI/L²M/Zτ=V/A'.split('');
+      const fontSize = 14;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        columns = Math.max(1, Math.floor(width / fontSize));
+        drops = [];
+        speeds = [];
+        for (let i = 0; i < columns; i++) {
+          drops[i] = Math.random() * -60;
+          speeds[i] = 1.8 + Math.random() * 1.6;
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      let lastTime = 0;
+      const targetFps = 50;
+      const interval = 1000 / targetFps;
+
+      function draw(currentTime) {
+        requestAnimationFrame(draw);
+
+        if (currentTime - lastTime < interval) return;
+        lastTime = currentTime;
+
+        // Phosphor decay wash trail
+        ctx.fillStyle = 'rgba(6, 11, 20, 0.16)';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.font = `${fontSize}px "Fira Code", "Courier New", monospace`;
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          const x = i * fontSize;
+          const y = drops[i] * fontSize;
+
+          // Glowing leader vs cyan matrix body
+          if (Math.random() > 0.85) {
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#00f7ff';
+          } else {
+            ctx.fillStyle = '#00e5ff';
+            ctx.shadowBlur = 6;
+            ctx.shadowColor = '#0099cc';
+          }
+
+          ctx.fillText(text, x, y);
+
+          if (y > height && Math.random() > 0.96) {
+            drops[i] = 0;
+          }
+          drops[i] += speeds[i];
+        }
+      }
+
+      requestAnimationFrame(draw);
+    })();
+  </script>
+
+  <!-- Flashy Side Pill: Coming Soon (Tekla Floors -> CSI SAFE) -->
+  <aside class="side-pill-ticker pill-visible" id="sidePillTicker" title="Next-Gen Feature Coming Soon">
+    <div class="pill-pulse-ring"></div>
+    <div class="pill-badge">
+      <span class="pill-dot"></span>
+      <span class="pill-tag">COMING SOON</span>
+    </div>
+    <div class="pill-text-wrap">
+      <span class="pill-title"><i class="fa-solid fa-bolt" style="color:#00e5ff;"></i> Tekla Floors <i class="fa-solid fa-arrow-right"></i> CSI SAFE</span>
+      <span class="pill-sub">Automated Plate &amp; Punching Shear Design</span>
+    </div>
+    <button class="pill-close" onclick="document.getElementById('sidePillTicker').style.display='none'" aria-label="Dismiss">&times;</button>
+  </aside>
+
+  <!-- Free Automation Tool Popup Notification -->
+  <div id="staircase-tool-toast" style="display: none; position: fixed; bottom: 24px; left: 24px; z-index: 9999; max-width: 390px; background: linear-gradient(135deg, rgba(11, 22, 38, 0.97) 0%, rgba(12, 30, 52, 0.97) 100%); border: 1px solid rgba(56, 189, 248, 0.55); border-radius: 12px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); color: #e2e8f0;">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px;">
+      <span style="background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;">New Release &bull; Free Basic App</span>
+      <button onclick="dismissStairToast()" aria-label="Dismiss notification" style="background: none; border: none; color: #94a3b8; font-size: 18px; line-height: 1; cursor: pointer; padding: 0;">&times;</button>
+    </div>
+    <h4 style="margin: 0 0 6px; font-size: 0.98rem; color: #ffffff; font-family: var(--font-head);">EDGEMARK AutoStruct Staircase V1.0</h4>
+    <p style="margin: 0 0 12px; font-size: 0.82rem; color: #cbd5e1; line-height: 1.5;">Free BS 8110 &amp; Eurocode 2 RC staircase design app. <strong>Pro Edition</strong> (with native AutoCAD .dwg/.dxf detailing &amp; custom branding) is available on request.</p>
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      <a href="download?app=staircase-basic" download onclick="dismissStairToast()" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; font-size: 0.8rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; text-decoration: none;">
+        <i class="fa-solid fa-download"></i> Download Basic Free
+      </a>
+      <a href="mailto:info@edgemarkconsult.com?subject=EDGEMARK%20AutoStruct%20Staircase%20PRO%20Request" style="display: inline-flex; align-items: center; gap: 5px; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.45); color: #fcd34d; font-size: 0.78rem; font-weight: 700; padding: 7px 12px; border-radius: 8px; text-decoration: none;">
+        <i class="fa-solid fa-crown"></i> Request Pro
+      </a>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var key = 'edgemark_staircase_toast_dismissed';
+      if (!localStorage.getItem(key)) {
+        setTimeout(function() {
+          var el = document.getElementById('staircase-tool-toast');
+          if (el) el.style.display = 'block';
+        }, 1200);
+      }
+    })();
+    function dismissStairToast() {
+      localStorage.setItem('edgemark_staircase_toast_dismissed', '1');
+      var el = document.getElementById('staircase-tool-toast');
+      if (el) el.style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

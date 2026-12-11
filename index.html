@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>EDGEMARK Engineering Consulting Ltd. | Structural Engineering Excellence</title>
+  <meta name="description" content="EDGEMARK Engineering Consulting Ltd. Expert structural engineering consultancy specialising in highrise design, post tensioned systems, and AEC software automation." />
+  <link rel="icon" type="image/png" href="assets/images/logo-final.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* -- Public page overrides -- */
+    .pub-hero-subtitle { max-width: 680px; }
+    .pub-about { padding: 80px 0; background: #0d0f14; }
+    .pub-about .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .pub-about h2 { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 18px; }
+    .pub-about h2 span { color: #ff5722; }
+    .pub-about p  { color: rgba(255,255,255,0.75); font-size: 1.05rem; line-height: 1.8; margin-bottom: 14px; }
+    .pub-pillars  { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; padding: 60px 0; background: #111318; }
+    .pub-pillars .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .pillar-card  { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 28px 22px; }
+    .pillar-card i { color: #ff5722; font-size: 1.6rem; margin-bottom: 12px; }
+    .pillar-card h4 { color: #fff; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .pillar-card p  { color: rgba(255,255,255,0.6); font-size: 0.88rem; line-height: 1.6; margin: 0; }
+    .pub-tools { padding: 60px 0; background: #0d0f14; text-align: center; }
+    .pub-tools .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .pub-tools h2 { font-family: 'Montserrat', sans-serif; font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .pub-tools h2 span { color: #00e5ff; }
+    .pub-tools p  { color: rgba(255,255,255,0.65); margin-bottom: 32px; font-size: 0.95rem; }
+    .tool-cards   { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .tool-card    { background: rgba(0,229,255,0.05); border: 1px solid rgba(0,229,255,0.2); border-radius: 12px; padding: 28px 32px; min-width: 220px; text-align: center; text-decoration: none; transition: transform .2s, border-color .2s; }
+    .tool-card:hover { transform: translateY(-4px); border-color: rgba(0,229,255,0.5); }
+    .tool-card i  { color: #00e5ff; font-size: 1.8rem; margin-bottom: 10px; }
+    .tool-card h4 { color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+    .tool-card p  { color: rgba(255,255,255,0.55); font-size: 0.82rem; margin: 0; }
+    .pub-contact  { padding: 70px 0 80px; background: #111318; }
+    .pub-contact .container { max-width: 700px; margin: 0 auto; padding: 0 24px; }
+    .pub-contact h2 { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .pub-contact h2 span { color: #ff5722; }
+    .pub-contact p  { color: rgba(255,255,255,0.65); margin-bottom: 32px; font-size: 0.95rem; }
+    .contact-info-row { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .contact-info-row a, .contact-info-row span {
+      color: rgba(255,255,255,0.75); font-size: 0.95rem; display: flex; align-items: center; gap: 10px; text-decoration: none;
+    }
+    .contact-info-row a:hover { color: #ff5722; }
+    .contact-info-row i { color: #ff5722; width: 18px; }
+    .pub-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .pub-form input, .pub-form textarea, .pub-form select {
+      width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 12px 14px; color: #fff; font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem; outline: none; box-sizing: border-box;
+    }
+    .pub-form input::placeholder, .pub-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .pub-form input:focus, .pub-form textarea:focus { border-color: #ff5722; }
+    .pub-form textarea { resize: vertical; min-height: 120px; margin-bottom: 14px; }
+    .pub-form .btn-submit { background: #ff5722; color: #fff; border: none; border-radius: 8px; padding: 13px 32px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background .2s; }
+    .pub-form .btn-submit:hover { background: #e64a19; }
+    #pub-form-msg { margin-top: 12px; font-size: 0.9rem; }
+    @media (max-width: 600px) { .pub-form .form-row { grid-template-columns: 1fr; } }
+    .pub-footer   { background: #0a0c10; padding: 28px 24px; text-align: center; border-top: 1px solid rgba(255,255,255,0.07); }
+    .pub-footer p { color: rgba(255,255,255,0.4); font-size: 0.82rem; margin: 0; }
+    .pub-footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    .pub-footer a:hover { color: #ff5722; }
+    /* Nav tweaks for public page */
+    .nav-links .pub-nav-hide { display: none !important; }
+  </style>
+  <style>html, body { min-width: 1200px; }</style>
+</head>
+<body>
+
+  <!-- ======================================
+       NAVIGATION
+  ====================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <img src="assets/images/logo-navbar.png" alt="EDGEMARK Engineering Consulting Ltd." />
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#specializations" class="nav-link">Specialisations</a></li>
+        <li class="nav-dropdown">
+          <a href="autostruct-capability.html" class="nav-link nav-dropdown-trigger" style="color:#00e5ff; font-weight:700;">
+            <i class="fa-solid fa-microchip"></i> AutoStruct <i class="fa-solid fa-chevron-down"></i>
+          </a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="etabs-suite.html"><i class="fa-solid fa-layer-group"></i> ETABS Automation Suite</a></li>
+            <li><a href="rebar-web-tool.html"><i class="fa-solid fa-shapes"></i> Rebar Design Tool (Free)</a></li>
+            <li><a href="autostruct-capability.html"><i class="fa-solid fa-file-lines"></i> Capability Statement</a></li>
+          </ul>
+        </li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li class="mobile-only" style="margin-top:6px;"><a href="#contact" class="btn btn-primary" style="display:block; text-align:center; padding:10px 16px;">Consult With Us</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-primary">Consult With Us</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================
+       HERO SECTION
+  ====================================== -->
+  <section class="hero" id="home">
+    <div class="hero-slider">
+      <div class="hero-slide active" style="background-image: url('assets/images/hero/hero-slide-1.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-slide-2.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-slide-3.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-slide-4.png');"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-slide-5.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/construction site-1.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/pt-site-rebar.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/pt-tendon-stressing-1.jpg');"></div>
+    </div>
+    <div class="hero-bg-grid"></div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-container">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span>Structural Engineering Consultancy &amp; Computational Automation</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-title-line">Engineering Complex Structures.</span>
+        <span class="hero-title-line accent">Defining Strength With Precision.</span>
+      </h1>
+      <p class="hero-subtitle pub-hero-subtitle">
+        EDGEMARK Engineering Consulting Ltd. provides structural engineering and specialist design solutions for
+        high-rise buildings, deep foundations, post-tensioned slabs, and steel structures, supported by practical
+        computational tools that improve engineering workflows.
+      </p>
+      <div class="hero-actions">
+        <a href="#specializations" class="btn btn-primary btn-lg"><i class="fa-solid fa-building"></i> Our Specialisations</a>
+        <a href="etabs-suite.html" class="btn btn-outline btn-lg"><i class="fa-solid fa-layer-group"></i> AutoStruct Software Tools</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <a href="#about"><i class="fa-solid fa-chevron-down"></i></a>
+    </div>
+  </section>
+
+  <!-- ======================================
+       MARQUEE STRIP
+  ====================================== -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>Structural High-Rise Design</span><span class="dot">|</span>
+      <span>Post-Tensioned (PT) Slabs</span><span class="dot">|</span>
+      <span>Wind Tunnel &amp; Dynamic Response</span><span class="dot">|</span>
+      <span>Performance-Based Engineering</span><span class="dot">|</span>
+      <span>ETABS &amp; CSI SAFE API Automation</span><span class="dot">|</span>
+      <span>Pile-Raft Foundation Systems</span><span class="dot">|</span>
+      <span>Rebar Scheduling Algorithms</span><span class="dot">|</span>
+      <span>BS 8110 / Eurocode / ASCE 7</span><span class="dot">|</span>
+      <span>Structural High-Rise Design</span><span class="dot">|</span>
+      <span>Post-Tensioned (PT) Slabs</span><span class="dot">|</span>
+      <span>Wind Tunnel &amp; Dynamic Response</span><span class="dot">|</span>
+      <span>Performance-Based Engineering</span><span class="dot">|</span>
+      <span>ETABS &amp; CSI SAFE API Automation</span><span class="dot">|</span>
+      <span>Pile-Raft Foundation Systems</span><span class="dot">|</span>
+    </div>
+  </div>
+
+  <!-- ======================================
+       ABOUT SECTION
+  ====================================== -->
+  <section class="pub-about" id="about">
+    <div class="container">
+      <div class="section-label" style="color:#ff5722; font-family:'Montserrat',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:12px;">Who We Are</div>
+      <h2>Engineering at the <span>Cutting Edge</span></h2>
+      <p>
+        EDGEMARK Engineering Consulting Ltd. is a Lagos based structural engineering firm with deep expertise in
+        the analysis and design of complex, tall, and long span structures. We combine first principles structural
+        mechanics with advanced computational tools to deliver solutions that are safe, efficient, and constructible.
+      </p>
+      <p>
+        Our team brings together experience across highrise residential towers, industrial facilities, deep foundation
+        systems, and post tensioned slab design, underpinned by a commitment to code compliant, performance verified
+        engineering at every stage.
+      </p>
+      <p>
+        We also develop bespoke software tools that automate repetitive engineering workflows: from ETABS model
+        manipulation and rebar scheduling to wind response post processing, helping engineering teams deliver faster
+        and with greater confidence.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================
+       SPECIALISATIONS SECTION
+  ====================================== -->
+  <section id="specializations">
+    <div class="pub-pillars">
+      <div class="container">
+        <div class="section-label" style="color:#ff5722; font-family:'Montserrat',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:10px;">Core Engineering Pillars</div>
+        <h2 style="font-family:'Montserrat',sans-serif; font-size:1.9rem; font-weight:800; color:#fff; margin-bottom:36px;">Signature <span style="color:#ff5722;">Specialisations</span></h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:20px;">
+
+          <div class="pillar-card">
+            <i class="fa-solid fa-building"></i>
+            <h4>High-Rise Structural Design</h4>
+            <p>Lateral system design, core wall analysis, floor plate optimisation, and multi-storey stability for tall and slender towers.</p>
+          </div>
+
+          <div class="pillar-card">
+            <i class="fa-solid fa-layer-group"></i>
+            <h4>Post-Tensioned Slab Systems</h4>
+            <p>Unbonded and bonded PT design to BS 8110, Eurocode 2, and ACI 318, including punching shear, long-term deflection, and tendon layout.</p>
+          </div>
+
+          <div class="pillar-card">
+            <i class="fa-solid fa-wind"></i>
+            <h4>Wind &amp; Dynamic Response</h4>
+            <p>Spectral analysis, modal mass participation, wind tunnel correlation, and codified dynamic response per BS 6399 &amp; NBC 2005.</p>
+          </div>
+
+          <div class="pillar-card">
+            <i class="fa-solid fa-circle-nodes"></i>
+            <h4>Pile-Raft Foundation Systems</h4>
+            <p>Deep foundation interaction analysis, group pile settlement, spring stiffness derivation, and geotechnical-structural integration.</p>
+          </div>
+
+          <div class="pillar-card">
+            <i class="fa-solid fa-code"></i>
+            <h4>AEC Software Automation</h4>
+            <p>Custom structural engineering tools, rebar scheduling engines, and AI-assisted design workflows for the AEC sector.</p>
+          </div>
+
+          <div class="pillar-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h4>Performance-Based Engineering</h4>
+            <p>Nonlinear analysis, P-Delta effects, staged construction simulation, and performance-level verification against international codes.</p>
+          </div>
+
+        </div>
+
+        <!-- Featured Automation & Construction Sequence Cards -->
+        <div class="specs-quad-grid" style="margin-top:32px;">
+
+          <!-- Spec 03: Automation Tool Creation -->
+          <div class="spec-quad-card spec-card-matrix" data-aos="fade-up" data-aos-delay="300">
+            <canvas class="card-matrix-canvas" id="spec-matrix-canvas"></canvas>
+            <div class="spec-card-top" style="position:relative; z-index:2;">
+              <div class="spec-quad-icon" style="background:#00e5ff; color:#0b1320;"><i class="fa-solid fa-layer-group"></i></div>
+              <span class="spec-tag-accent" style="border-color:#00e5ff; color:#a8f7ff;">Engineering Software</span>
+            </div>
+            <h3 style="position:relative; z-index:2;">AEC Automation Tool Creation</h3>
+            <p class="spec-lead" style="position:relative; z-index:2;">
+              Developing custom structural engineering applications and workflow automation tools that reduce manual modeling bottlenecks across the design lifecycle.
+            </p>
+            <ul class="spec-bullets" style="position:relative; z-index:2;">
+              <li><i class="fa-solid fa-check" style="color:#00e5ff;"></i> Automated design and analysis workflows for CSI ETABS and CSI SAFE.</li>
+              <li><i class="fa-solid fa-check" style="color:#00e5ff;"></i> Proprietary wind dynamics engines (BS 6399 &amp; NBC 2005) generating analytical loads.</li>
+              <li><i class="fa-solid fa-check" style="color:#00e5ff;"></i> Automated reaction-force and moment extraction from Tekla Structural Designer into CSI SAFE, reducing manual transcription errors.</li>
+              <li><i class="fa-solid fa-check" style="color:#00e5ff;"></i> Diagnostic utilities to repair selected ETABS model issues and streamline Tekla-to-ETABS model transfer.</li>
+            </ul>
+            <div style="position:relative; z-index:2; display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px;">
+              <div class="spec-footer-badge" style="border-color:rgba(0,229,255,0.3); color:#a8f7ff; margin:0;">
+                <i class="fa-solid fa-bolt" style="color:#00e5ff;"></i> AutoStruct Suite &bull; Rebar Visualization Tool
+              </div>
+              <a href="rebar-web-tool.html" style="background:rgba(0,229,255,0.15); border:1px solid #00e5ff; color:#00e5ff; font-size:12px; font-weight:700; padding:6px 14px; border-radius:999px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:all 0.2s ease;">
+                <i class="fa-solid fa-play"></i> Try Free Web Tool
+              </a>
+            </div>
+          </div>
+
+          <!-- Spec 02: Post Tensioned (PT) Design -->
+          <div class="spec-quad-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="spec-card-top">
+              <div class="spec-quad-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <span class="spec-tag-accent">Prestressed &bull; Long Spans</span>
+            </div>
+            <h3>Post-Tensioned (PT) Design</h3>
+            <p class="spec-lead">
+              Advanced design of bonded and unbonded post-tensioned floor systems, delivering thin structural depths, improved crack control, and expansive column-free spaces.
+            </p>
+
+            <!-- Interactive PT Media Showcase Strip -->
+            <div class="spec-pt-media-strip">
+              <div class="spec-pt-thumb" title="Live On Site Tendon Laying">
+                <img src="assets/images/pt-site-rebar.jpg" alt="Post Tension Tendon Laying On Site" />
+                <span class="pt-thumb-label"><i class="fa-solid fa-camera"></i> Site Laying</span>
+              </div>
+              <div class="spec-pt-thumb" title="Hydraulic Multi Strand Jack Stressing">
+                <img src="assets/images/pt-tendon-stressing-1.jpg" alt="Post Tension Stressing Operation" />
+                <span class="pt-thumb-label"><i class="fa-solid fa-bolt"></i> Jack Stressing</span>
+              </div>
+              <div class="spec-pt-thumb" title="Anchorage Zone Burst Detailing">
+                <img src="assets/images/pt-tendon-stressing-2.jpg" alt="Anchorage Zone Reinforcement" />
+                <span class="pt-thumb-label"><i class="fa-solid fa-shield"></i> Anchorage</span>
+              </div>
+            </div>
+
+            <ul class="spec-bullets">
+              <li><i class="fa-solid fa-check"></i> CSI SAFE 3D tendon profile modeling, balancing 65 to 85% of sustained dead loads.</li>
+              <li><i class="fa-solid fa-check"></i> Significant reduction in structural self weight, cutting foundation pile counts and floor to floor heights.</li>
+              <li><i class="fa-solid fa-check"></i> Thorough punching shear stress calculations and stud rail reinforcement layout at column perimeters.</li>
+              <li><i class="fa-solid fa-check"></i> Rigorous tendon elongation verification, anchorage burst zone detailing, and prestress loss tracking.</li>
+            </ul>
+            <div class="spec-footer-badge">
+              <i class="fa-solid fa-gem"></i> Bourdillon Road Ikoyi
+            </div>
+          </div>
+
+          <!-- Spec 04: Construction Sequence -->
+          <div class="spec-quad-card" data-aos="fade-up" data-aos-delay="400" style="grid-column: 1 / -1;">
+            <div class="spec-card-top">
+              <div class="spec-quad-icon"><i class="fa-solid fa-stairs"></i></div>
+              <span class="spec-tag-accent">Time Dependent &bull; Phased FEA</span>
+            </div>
+            <h3>Construction Sequence Consideration</h3>
+            <p class="spec-lead">
+              Integrating staged construction mechanics into primary analysis, recognizing that structures do not receive their entire design load in a single instant.
+            </p>
+            <div style="display:grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: center; margin-top: 14px;">
+              <div class="spec-video-wrap" style="margin: 0;">
+                <video class="spec-video-player" autoplay loop muted playsinline>
+                  <source src="assets/videos/construction-stage-sequence.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="spec-video-badge">
+                  <i class="fa-solid fa-play"></i> Staged Construction Sequence
+                </div>
+              </div>
+              <ul class="spec-bullets" style="margin: 0;">
+                <li><i class="fa-solid fa-check"></i> Phased finite element modeling simulating floor by floor concrete casting, curing, and shoring removal.</li>
+                <li><i class="fa-solid fa-check"></i> Differential vertical shortening calculations between highly stressed columns and stiff RC shear cores.</li>
+                <li><i class="fa-solid fa-check"></i> Temporary stage stability audits for deep hydraulic excavations, Olympic pools, and cantilevers.</li>
+                <li><i class="fa-solid fa-check"></i> Accurate prediction of locked in moments, camber requirements, and long term creep redistributions.</li>
+              </ul>
+            </div>
+            <div class="spec-footer-badge">
+              <i class="fa-solid fa-check-double"></i> Nonlinear Staged Construction Verification
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       TOOLS / TECH SECTION
+  ====================================== -->
+  <div class="pub-tools">
+    <div class="container">
+      <div class="section-label" style="color:#00e5ff; font-family:'Montserrat',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:10px;">Engineering Software</div>
+      <h2>Our <span>Engineering Tools</span></h2>
+      <p>Explore the specialised software tools developed and used by EDGEMARK for structural analysis and design.</p>
+      <div class="tool-cards">
+        <a href="etabs-suite.html" class="tool-card">
+          <i class="fa-solid fa-layer-group"></i>
+          <h4>ETABS Automation Suite</h4>
+          <p>Automated workflows for structural model setup, load assignment, staging, and result extraction in ETABS.</p>
+        </a>
+        <a href="rebar-web-tool.html" class="tool-card">
+          <i class="fa-solid fa-shapes"></i>
+          <h4>Rebar Design Tool</h4>
+          <p>Online reinforced concrete section design and rebar scheduling utility, free to use.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================
+       CONTACT SECTION
+  ====================================== -->
+  <section class="pub-contact" id="contact">
+    <div class="container">
+      <div class="section-label" style="color:#ff5722; font-family:'Montserrat',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:10px;">Get In Touch</div>
+      <h2>Let's Work <span>Together</span></h2>
+      <p>Have a structural engineering challenge or want to discuss how our tools can support your project? Reach out and we'll get back to you.</p>
+
+      <div class="contact-info-row">
+        <span><i class="fa-solid fa-location-dot" style="color:#ffffff;"></i> Lagos State, Nigeria</span>
+        <span><i class="fa-solid fa-phone" style="color:#22c55e;"></i> <a href="tel:+2348095311040" style="display:inline;">(+234) 809 5311 040</a> / <a href="tel:+2347055021329" style="display:inline;">(+234) 705 5021 329</a></span>
+        <a href="mailto:info@edgemarkconsult.com"><i class="fa-solid fa-envelope" style="color:#38bdf8;"></i> info@edgemarkconsult.com</a>
+        <a href="https://www.linkedin.com/in/lawalwasiu" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" style="background:#0a66c2; color:#ffffff; width:18px; height:18px; border-radius:3px; display:inline-flex; align-items:center; justify-content:center; font-size:0.75rem;"></i> LinkedIn Profile</a>
+      </div>
+
+      <form class="pub-form" id="pub-contact-form" novalidate>
+        <div class="form-row">
+          <input type="text"  name="name"    placeholder="Your Name *"    required />
+          <input type="email" name="email"   placeholder="Email Address *" required />
+        </div>
+        <input type="text" name="subject" placeholder="Subject" style="width:100%; margin-bottom:14px; box-sizing:border-box; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px 14px; color:#fff; font-family:'Open Sans',sans-serif; font-size:0.9rem; outline:none;" />
+        <textarea name="message" placeholder="Your message *" required></textarea>
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_subject" value="New Enquiry: EDGEMARK Website" />
+        <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        <p id="pub-form-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ======================================
+       FOOTER
+  ====================================== -->
+  <footer class="pub-footer">
+    <p>
+      &copy; 2026 EDGEMARK Engineering Consulting Ltd. All rights reserved. &nbsp;|&nbsp;
+      <a href="mailto:info@edgemarkconsult.com">info@edgemarkconsult.com</a>
+    </p>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- FLASHY SIDE PILL: COMING SOON -->
+  <aside class="side-pill-ticker" id="sidePillTicker" title="Next-Gen Feature Coming Soon">
+    <div class="pill-pulse-ring"></div>
+    <div class="pill-badge">
+      <span class="pill-dot"></span>
+      <span class="pill-tag">COMING SOON</span>
+    </div>
+    <div class="pill-text-wrap">
+      <span class="pill-title"><i class="fa-solid fa-bolt" style="color:#00e5ff;"></i> Tekla Floors <i class="fa-solid fa-arrow-right"></i> CSI SAFE</span>
+      <span class="pill-sub">Automated Plate &amp; Punching Shear Design</span>
+    </div>
+    <button class="pill-close" onclick="const p=document.getElementById('sidePillTicker'); p.classList.add('dismissed'); p.classList.remove('pill-visible');" aria-label="Dismiss">&times;</button>
+  </aside>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // -- Lightweight public contact form (FormSubmit AJAX) --
+    document.getElementById('pub-contact-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.btn-submit');
+      const msg = document.getElementById('pub-form-msg');
+      const nameVal = (this.querySelector('[name="name"]')?.value || '').trim();
+      const emailVal = (this.querySelector('[name="email"]')?.value || '').trim();
+      const subjectVal = (this.querySelector('[name="subject"]')?.value || '').trim();
+      const messageVal = (this.querySelector('[name="message"]')?.value || '').trim();
+
+      if (!nameVal || !emailVal || !messageVal) {
+        msg.style.color = '#ff5722';
+        msg.textContent = 'Please fill in your name, email, and message.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+      msg.textContent = '';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/info@edgemarkconsult.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: nameVal,
+            email: emailVal,
+            subject: subjectVal || 'Website Enquiry',
+            message: messageVal,
+            _subject: subjectVal ? `EDGEMARK Enquiry: ${subjectVal}` : 'New Enquiry: EDGEMARK Website',
+            _captcha: 'false',
+            _template: 'table'
+          })
+        });
+        const json = await res.json();
+        if (json.success === 'true' || json.success === true) {
+          msg.style.color = '#4caf50';
+          msg.innerHTML = '&#10004; Message sent! We\'ll be in touch soon.';
+          this.reset();
+        } else {
+          msg.style.color = '#ff9800';
+          msg.textContent = json.message || 'Please check info@edgemarkconsult.com to activate FormSubmit.';
+        }
+      } catch {
+        msg.style.color = '#ff5722';
+        msg.innerHTML = 'Something went wrong. Email us directly at <a href="mailto:info@edgemarkconsult.com" style="color:#ff5722;">info@edgemarkconsult.com</a>';
+      }
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+    });
+
+    // -- Navbar scroll behaviour --
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
+      const btn = document.getElementById('back-to-top');
+      if (btn) btn.classList.toggle('visible', window.scrollY > 400);
+    });
+    document.getElementById('back-to-top')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // -- Hamburger menu --
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        hamburger.classList.toggle('active');
+      });
+    }
+
+    // -- Hero slider --
+    (function() {
+      const slides = document.querySelectorAll('.hero-slide');
+      let cur = 0;
+      if (!slides.length) return;
+      setInterval(() => {
+        slides[cur].classList.remove('active');
+        cur = (cur + 1) % slides.length;
+        slides[cur].classList.add('active');
+      }, 5000);
+    })();
+  </script>
+
+  <!-- New App Release Notification Popup: EDGEMARK AutoStruct Staircase V1.0 -->
+  <div id="staircase-v10-toast" style="display:none; position:fixed; bottom:24px; right:24px; z-index:9999; width:380px; max-width:calc(100vw - 32px); background:linear-gradient(145deg, #0d1726, #09111d); border:1px solid rgba(56,189,248,0.45); border-radius:12px; padding:18px 20px; box-shadow:0 18px 45px rgba(0,0,0,0.65); color:#e2e8f0; font-family:inherit; animation:toastSlideIn 0.35s ease-out;">
+    <style>
+      @keyframes toastSlideIn { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    </style>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+      <span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:#34d399; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); padding:3px 9px; border-radius:999px;">
+        <i class="fa-solid fa-sparkles"></i> New App Release | V1.0
+      </span>
+      <button type="button" aria-label="Dismiss release notification" onclick="dismissStaircaseToast()" style="background:none; border:none; color:#94a3b8; font-size:18px; line-height:1; cursor:pointer; padding:2px 6px;">&times;</button>
+    </div>
+    <div style="font-size:15px; font-weight:700; color:#ffffff; margin-bottom:6px;">
+      EDGEMARK AutoStruct Staircase (Basic)
+    </div>
+    <p style="font-size:13px; line-height:1.5; color:#94a3b8; margin:0 0 14px 0;">
+      Free BS 8110 &amp; Eurocode 2 RC staircase design software. <strong style="color:#fcd34d;">Pro Edition</strong> (with native AutoCAD .dwg/.dxf detailing &amp; custom branding) is available on request.
+    </p>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a href="download?app=staircase-basic" download="EDGEMARK_AutoStruct_Staircase_Basic_V1.0_Web_Setup.exe" onclick="dismissStaircaseToast()" style="flex:1; text-align:center; background:#0284c7; color:#ffffff; text-decoration:none; font-size:13px; font-weight:700; padding:9px 12px; border-radius:7px;">
+        <i class="fa-solid fa-download"></i> Download Basic Free
+      </a>
+      <a href="mailto:info@edgemarkconsult.com?subject=EDGEMARK%20AutoStruct%20Staircase%20PRO%20Request" style="text-align:center; background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.45); color:#fcd34d; text-decoration:none; font-size:12px; font-weight:700; padding:9px 12px; border-radius:7px;">
+        Request Pro
+      </a>
+    </div>
+  </div>
+  <script>
+    function dismissStaircaseToast() {
+      const t = document.getElementById('staircase-v10-toast');
+      if (t) t.style.display = 'none';
+      try { localStorage.setItem('edgemark_staircase_v10_toast_dismissed', '1'); } catch (e) {}
+    }
+    (function() {
+      try {
+        if (localStorage.getItem('edgemark_staircase_v10_toast_dismissed') === '1') return;
+      } catch (e) {}
+      setTimeout(() => {
+        const t = document.getElementById('staircase-v10-toast');
+        if (t) t.style.display = 'block';
+      }, 1200);
+    })();
+  </script>
+</body>
+</html>
+
